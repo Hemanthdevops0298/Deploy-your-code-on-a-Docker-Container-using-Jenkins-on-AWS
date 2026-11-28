@@ -1,0 +1,174 @@
+Deploy your code on a Docker Container using Jenkins on AWS:-
+
+we are going to deploy a Java Web app on a Docker Container built on an EC2 Instance through the use of Jenkins.
+
+
+Agenda:-
+
+Setup Jenkins
+Setup & Configure Maven and Git
+Integrating GitHub and Maven with Jenkins
+Setup Docker Host
+Integrate Docker with Jenkins
+Automate the Build and Deploy process using Jenkins
+Test the deployment
+
+PREREQUISITES:-
+
+AWS Account
+Git/ Github Account with the Source Code
+A local machine with CLI Access
+Familiarity with Docker and Git
+
+#! /bin/bash
+sudo wget -O /etc/yum.repos.d/jenkins.repo \
+    https://pkg.jenkins.io/redhat-stable/jenkins.repo
+sudo rpm --import https://pkg.jenkins.io/redhat-stable/jenkins.io-2023.key
+sudo yum upgrade
+# Add required dependencies for the jenkins package
+sudo yum install java-21-amazon-corretto
+sudo yum install jenkins -y
+sudo systemctl restart jenkins
+sudo systemctl daemon-reload
+
+---> Step 1: Setup Jenkins Server on AWS EC2 Instance
+
+Setup a Linux EC2 Instance
+Install Java
+Install Jenkins
+Start Jenkins
+Access Web UI on port 8080
+login to dashboard 
+install plugins and provide userdetuils
+
+* yum install git -y
+
+dashboard 
+manage jenkins--> manage plugins -->available plugins --> github integrations
+
+manage jenkins --> global tool configurations --> git installations --> name git --> path to excutable--> git
+
+vim .bash_profile
+M2_HOME=/opt/maven
+M2=/opt/maven/bin
+JAVA_HOME=/usr/lib/jvm/java-openjdk-21.0.13.1
+
+PATH=$PATH:$HOME/bin:$JAVA_HOME:$M2_HOME:$M2
+
+export PATH
+
+source .bash_profile
+
+echo $PATH
+
+mvn -v
+
+jenkins dahsboard
+
+manage jenkins--> plugins-> mvn integration
+
+manage jenkins --> tool --> jdk - java-17 --> /usr/lib/jvm/java-17-amazon-corretto.x86_64
+
+maven 
+
+mvn 3.8.4
+maven_home - /opt/maven
+
+cp -R * ../webapps/
+
+cd  ..
+copy public ip :8085
+
+yum install docker -y
+systemctl enable docker
+systemctl start docker
+systemctl status docker
+
+soure files
+webapp/target/*.war
+
+remove prefix
+webapp/target
+
+remote/directory
+/home/dockeradmin
+
+
+vim jenkins.sh
+    3  sh jenkins.sh
+    4  systemctl start jenkins
+    5  systemctl status jenkins
+    6  cat /var/lib/jenkins/secrets/initialAdminPassword
+    7  yum install git maven docker -y
+    8  cd opt
+    9  cd /opt
+   10  wget https://downloads.apache.org/maven/maven-3/3.9.16/binaries/apache-maven-3.9.16-bin.tar.gz
+   11  tar -xvzf apache-maven-3.9.16-bin.tar.gz
+   12  ls -l
+   13  ll -a
+   14  ls -al
+   15  cd apache-maven-3.9.16/
+   16  ls -l
+   17  cd ..
+   18  ls -l
+   19  cd ..
+   20  cd
+   21  ls -al
+   22  vim .bash_profile
+   23  java --version
+   24  vim .bash_profile
+   25  source .bash_profile
+   26  vim .bash_profile
+   27  source .bash_profile
+   28  echo $PATH
+   29  mvn -v
+   30  docker version
+   31  systemctl enable docker
+   32  systemctl start docker
+   33  systemctl status docker
+   34  docker pull tomcat
+   35  docker images
+   36  docker run -d --name tomcat-container -p 8081:8080 tomcat
+   37  docker ps -a
+   38  docker exec -it tomcat-container bash
+   39  ls -l
+   40  vim Dockerfile
+   41  cat Dockerfile
+   42  docker build -t tomcatserver .
+   43  docker images
+   44  docker run -d --name tomcat-server -p 8085:8080 tomcatserver
+   45  docker ps -a
+   46  useradd dockeradmin
+   47  password dockeradmin
+   48  passwd dockeradmin
+   49  usermod -aG docker dockeradmin
+   50  vim /etc/ssh/sshd_config
+   51  systemctl restart sshd
+   52  su dockeradmin
+   53  cd /home/dockeradmin/
+   54  ls -l
+   55  cd /opt
+   56  ls -l
+   57  mkdir docker
+   58  ls -l
+   59  cd ..
+   60  cd
+   61  mv Dockerfile /opt/docker/
+   62  cd /opt/docker/
+   63  chown -R dockeradmin:dockeradmin /opt/docker/
+   64  ls -l
+   65  ll
+   66  Vim Dockerfile
+   67  cat Dockerfile
+   68  vim Dockerfile
+   69  docker build -t tomcat:v1 .
+   70  docker run -d --name tomcatv1 -p 8086:8080 tomcat:v1
+   71  docker ps
+
+
+
+
+
+
+
+
